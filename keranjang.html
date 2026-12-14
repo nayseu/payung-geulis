@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang | Payung Geulis</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Judson:wght@400;700&family=Kantumruy+Pro:wght@600&family=Konkhmer+Sleokchher&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="keranjang.css">
+</head>
+<body>
+  <div class="layar">
+
+    <!-- JUDUL -->
+    <header class="atas">
+      <a class="kembali" href="index.html" aria-label="Kembali">
+        <svg class="ikon" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+      </a>
+      <h1>Keranjang</h1>
+    </header>
+
+    <!-- BARIS PILIH SEMUA -->
+    <div class="baris-pilih" id="baris-pilih">
+      <label class="pilih-semua">
+        <input type="checkbox" id="pilih-semua">
+        <span>Pilih Semua</span>
+      </label>
+      <button class="hapus-terpilih" id="hapus-terpilih">Hapus</button>
+    </div>
+
+    <!-- DAFTAR BARANG (diisi oleh JavaScript) -->
+    <main class="daftar" id="daftar"></main>
+
+    <!-- TAMPILAN KOSONG -->
+    <div class="kosong" id="kosong">
+      <p class="kosong-judul">keranjang masih kosong</p>
+      <p class="kosong-ket">Yuk, pilih payung geulis favoritmu dulu.</p>
+      <a class="kosong-link" href="index.html">Lihat produk</a>
+    </div>
+
+    <!-- BAR TOTAL -->
+    <div class="bar-total" id="bar-total">
+      <p class="label-total">Total Pembayaran</p>
+      <p class="nilai-total" id="nilai-total">Rp 0</p>
+      <button class="tombol-checkout" id="tombol-checkout">CheckOut</button>
+    </div>
+
+    <!-- MENU BAWAH -->
+    <nav class="bottom-nav">
+      <a class="menu" href="index.html" aria-label="Beranda">
+        <svg class="ikon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      </a>
+      <a class="menu" href="#" aria-label="Favorit">
+        <svg class="ikon" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>
+      </a>
+      <a class="menu aktif" href="keranjang.html" aria-label="Keranjang">
+        <svg class="ikon" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
+      </a>
+      <a class="menu" href="pesanan.html" aria-label="Pesanan">
+        <svg class="ikon" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </a>
+      <a class="menu" href="#" aria-label="Profil">
+        <svg class="ikon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      </a>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="keranjang.js"></script>
+</body>
+</html>

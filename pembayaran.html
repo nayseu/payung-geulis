@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran | Payung Geulis</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Judson:wght@400;700&family=Kantumruy+Pro:wght@600&family=Konkhmer+Sleokchher&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="pengiriman.css">
+</head>
+<body>
+  <div class="layar">
+
+    <header class="atas">
+      <a class="kembali" href="pengiriman.html" aria-label="Kembali">
+        <svg class="ikon" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+      </a>
+      <h1>Pembayaran</h1>
+    </header>
+
+    <ol class="langkah">
+      <li class="selesai">Keranjang</li>
+      <li class="selesai">Pengiriman</li>
+      <li class="aktif">Pembayaran</li>
+    </ol>
+
+    <!-- PILIH METODE -->
+    <section class="kartu">
+      <div class="kartu-judul">
+        <h2>Pilih Metode Pembayaran</h2>
+      </div>
+
+      <label class="metode">
+        <input type="radio" name="metode" value="QRIS">
+        <span>QRIS</span>
+      </label>
+
+      <p class="kelompok">Virtual Account</p>
+
+      <label class="metode">
+        <input type="radio" name="metode" value="VA BCA">
+        <span>BCA</span>
+      </label>
+      <label class="metode">
+        <input type="radio" name="metode" value="VA Mandiri">
+        <span>Mandiri</span>
+      </label>
+      <label class="metode">
+        <input type="radio" name="metode" value="VA BRI">
+        <span>BRI</span>
+      </label>
+    </section>
+
+    <!-- INSTRUKSI (muncul setelah memilih) -->
+    <section class="kartu" id="panel-instruksi" style="display: none;">
+      <div class="kartu-judul">
+        <h2 id="judul-instruksi"></h2>
+      </div>
+      <p class="isi-instruksi" id="isi-instruksi"></p>
+      <div class="kotak-kode" id="kotak-kode"></div>
+    </section>
+
+    <!-- RINCIAN -->
+    <section class="kartu">
+      <div class="kartu-judul">
+        <h2>Rincian Pembayaran</h2>
+      </div>
+      <div class="rincian"><span>Subtotal</span><span id="subtotal">Rp 0</span></div>
+      <div class="rincian"><span>Ongkos kirim</span><span id="ongkir">Rp 0</span></div>
+    </section>
+
+    <!-- BAR TOTAL -->
+    <div class="bar-total">
+      <p class="label-total">Total Pembayaran</p>
+      <p class="nilai-total" id="nilai-total">Rp 0</p>
+      <button class="tombol-lanjut" id="tombol-bayar">Bayar Sekarang</button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="pembayaran.js"></script>
+</body>
+</html>

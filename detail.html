@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Payung Geulis</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Jost:wght@500&family=Judson:wght@700&family=Kameron:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+  <div class="layar">
+
+    <!-- FOTO BESAR -->
+    <section class="foto-besar" id="foto-besar">
+      <a class="tombol-bulat kiri" href="index.html" aria-label="Kembali">
+        <svg class="ikon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <button class="tombol-bulat kanan" id="tombol-favorit" aria-label="Favorit">
+        <svg class="ikon" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>
+      </button>
+      <span class="tersedia">Tersedia</span>
+    </section>
+
+    <!-- LEMBAR INFORMASI -->
+    <section class="lembar">
+      <h1 id="nama-produk">Payung Geulis</h1>
+      <p class="harga" id="harga-produk">Rp 0</p>
+
+      <p class="label">Pilih Ukuran Payung</p>
+      <div class="pilihan-ukuran" id="pilihan-ukuran">
+        <button class="chip-bulat aktif" data-ukuran="M">M</button>
+        <button class="chip-bulat" data-ukuran="L">L</button>
+        <button class="chip-bulat" data-ukuran="XL">XL</button>
+      </div>
+
+      <div class="baris-jumlah">
+        <p class="label">Jumlah</p>
+        <div class="stepper">
+          <button class="chip-bulat" id="kurang" aria-label="Kurangi">−</button>
+          <span id="jumlah">1</span>
+          <button class="chip-bulat" id="tambah" aria-label="Tambah">+</button>
+        </div>
+      </div>
+
+      <p class="label">Pilih Bahan</p>
+      <div class="pilihan-bahan" id="pilihan-bahan">
+        <button class="chip-bahan aktif" data-bahan="Kertas">Kertas</button>
+        <button class="chip-bahan" data-bahan="Kain">Kain</button>
+        <button class="chip-bahan" data-bahan="Bordir">Bordir</button>
+        <button class="chip-bahan" data-bahan="Plastik Mika">Plastik Mika</button>
+      </div>
+
+      <p class="label judul-deskripsi">Deskripsi</p>
+      <p class="deskripsi">
+        Payung Geulis berdiameter 50 cm (M), 66 cm (L), atau 84 cm (XL) dengan rangka bambu dan pegangan kayu.
+        Penutup tersedia dalam kain, bordir, kertas, atau plastik mika; kain, kertas, dan plastik mika dilukis tangan,
+        sedangkan bordir tidak dilukis. Cocok untuk hiasan, suvenir, properti foto, atau hadiah yang berkesan.
+        Motif bebas. Mau motif sesuai selera? Tulis permintaanmu di kolom Catatan untuk Penjual saat memesan,
+        misalnya motif bunga, warna favorit, atau contoh gambar yang kamu mau.
+      </p>
+    </section>
+
+    <!-- BAR BAWAH -->
+    <div class="bar-pesan">
+      <button class="tombol-keranjang" id="tombol-keranjang" aria-label="Masukkan ke keranjang">
+        <svg class="ikon" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
+      </button>
+      <button class="tombol-pesan" id="tombol-pesan">Pesan sekarang</button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="detail.js"></script>
+</body>
+</html>

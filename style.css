@@ -1,0 +1,231 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #dfe3ea;
+  font-family: "Jost", Arial, sans-serif;
+}
+
+/* Layar selebar HP (390px), di tengah */
+.layar {
+  position: relative;
+  max-width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: #f5f5f3;
+}
+
+.ikon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 270px;
+  border-radius: 0 0 20px 20px;
+  background-color: #062654;
+  background-image:
+    linear-gradient(rgba(6, 38, 84, 0.44), rgba(6, 38, 84, 0.44)),
+    url("images/hero.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.top-bar {
+  position: absolute;
+  top: 64px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ikon-bulat {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #fbf6ec;
+  color: #031f46;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lencana {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background-color: #b8924a;
+  color: white;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sambutan {
+  position: absolute;
+  top: 162px;
+  left: 20px;
+}
+
+.sapaan {
+  color: #f1f6ff;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.sambutan h1 {
+  margin-top: 4px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 30px;
+  color: white;
+}
+
+.garis-emas {
+  display: block;
+  margin-top: 4px;
+  width: 40px;
+  height: 2px;
+  background-color: #b8924a;
+}
+
+/* ===== KOLOM CARI ===== */
+.cari {
+  position: relative;
+  margin: -33px 24px 0;
+  height: 48px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  border: 1px solid #547097;
+  border-radius: 24px;
+  color: #5b6b86;
+  font-size: 15px;
+}
+
+.cari .ikon {
+  width: 20px;
+  height: 20px;
+  color: #031f46;
+}
+
+/* ===== KARTU PRODUK ===== */
+.daftar-produk {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+  padding: 38px 24px 110px;
+}
+
+.kartu {
+  position: relative;
+  height: 188px;
+  background-color: #e9e9e9;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.foto {
+  height: 126px;
+  background-color: #c9d0de;
+  background-size: cover;
+  background-position: center;
+}
+
+.kartu h3 {
+  margin: 10px 11px 0;
+  font-family: "Kameron", serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #031f46;
+}
+
+.harga {
+  margin: 3px 11px 0;
+  font-family: "Kameron", serif;
+  font-size: 13px;
+  color: #031f46;
+}
+
+.detail {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  width: 49px;
+  height: 16px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid black;
+  border-radius: 30px;
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+  font-size: 10px;
+  color: black;
+  cursor: pointer;
+}
+
+.detail:hover {
+  background-color: #031f46;
+  color: white;
+}
+
+/* ===== MENU BAWAH ===== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 390px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  background-color: #1c367a;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 8px 18px rgba(6, 38, 84, 0.28);
+}
+
+.menu {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  color: #cdd6ff;
+}
+
+.menu.aktif {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  margin: -28px 12px 0 12px;
+  align-items: center;
+  border-radius: 50%;
+  background-color: #d9d6ff;
+  color: #1c367a;
+  a.detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+}
