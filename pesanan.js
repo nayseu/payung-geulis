@@ -1,10 +1,5 @@
-// 1. Info tambahan tiap produk (kode dan foto)
-const infoProduk = {
-  "1": { kode: "PG-A1-Biru",   foto: "images/produk1.png" },
-  "2": { kode: "PG-A2-Ungu",   foto: "images/produk2.png" },
-  "3": { kode: "PG-B1-Kuning", foto: "images/produk3.png" },
-  "4": { kode: "PG-B2-Putih",  foto: "images/produk4.png" }
-};
+
+
 
 // 2. Alat bantu kecil
 function bacaData(kunci, cadangan) {
@@ -48,7 +43,7 @@ riwayat.slice().reverse().forEach(function (p) {
   let jumlahBarang = 0;
 
   p.barang.forEach(function (item) {
-    const info = infoProduk[item.id] || { kode: item.nama, foto: "" };
+    const info = infoItem(item);
     jumlahBarang = jumlahBarang + item.jumlah;
 
     barisBarang += `

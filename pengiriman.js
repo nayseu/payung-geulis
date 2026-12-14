@@ -1,10 +1,4 @@
-// 1. Info tambahan tiap produk (kode dan foto)
-const infoProduk = {
-  "1": { kode: "PG-A1-Biru",   foto: "images/produk1.png" },
-  "2": { kode: "PG-A2-Ungu",   foto: "images/produk2.png" },
-  "3": { kode: "PG-B1-Kuning", foto: "images/produk3.png" },
-  "4": { kode: "PG-B2-Putih",  foto: "images/produk4.png" }
-};
+
 
 // Ongkos kirim: ANGKA CONTOH, nanti diganti hitungan asli (RajaOngkir, dll.)
 const ONGKIR = 15000;
@@ -45,7 +39,7 @@ const daftarPesanan = document.getElementById("daftar-pesanan");
 let subtotal = 0;
 
 pesanan.forEach(function (item) {
-  const info = infoProduk[item.id] || { kode: item.nama, foto: "" };
+  const info = infoItem(item);
   const hargaBaris = item.harga * item.jumlah;
   subtotal = subtotal + hargaBaris;
 

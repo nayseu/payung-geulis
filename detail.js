@@ -1,26 +1,28 @@
-// 1. Data produk (nanti bisa diganti dari database)
-const daftarProduk = {
-  "1": { nama: "Payung Geulis A1 Biru",   harga: 250000, foto: "images/produk1.png" },
-  "2": { nama: "Payung Geulis A2 Ungu",   harga: 275000, foto: "images/produk2.png" },
-  "3": { nama: "Payung Geulis B1 Kuning", harga: 300000, foto: "images/produk3.png" },
-  "4": { nama: "Payung Geulis B2 Putih",  harga: 280000, foto: "images/produk4.png" }
-};
-
-// 2. Baca produk mana yang diklik, dari alamat (contoh: detail.html?id=2)
+// 1. Cari produk dari alamat (contoh: detail.html?id=PG-A1-Biru)
 const parameter = new URLSearchParams(window.location.search);
-const idProduk = parameter.get("id") || "1";
-const produk = daftarProduk[idProduk] || daftarProduk["1"];
+const produk = cariProduk(parameter.get("id")) || DAFTAR_PRODUK[0];
 
-// 3. Tampilkan data produk di halaman
+function rupiah(angka) {
+  return "Rp " + angka.toLocaleString("id-ID");
+}
+
+// 2. Tampilkan data produk
 document.title = produk.nama + " | Payung Geulis";
 document.getElementById("nama-produk").textContent = produk.nama;
-document.getElementById("harga-produk").textContent = "Rp " + produk.harga.toLocaleString("id-ID");
 document.getElementById("foto-besar").style.backgroundImage = "url('" + produk.foto + "')";
 
-// 4. Pilihan pembeli (nilai awal)
+// 3. Pilihan pembeli (nilai awal)
 let ukuran = "M";
 let bahan = "Kertas";
 let jumlah = 1;
+
+// Harga menyesuaikan ukuran
+const tampilanHarga = document.getElementById("harga-produk");
+
+function tampilkanHarga() {
+  tampilanHarga.textContent = rupiah(hargaProduk(produk, ukuran));
+}
+tampilkanHarga();
 
 // Pilih ukuran
 const tombolUkuran = document.querySelectorAll("#pilihan-ukuran button");
@@ -29,6 +31,7 @@ tombolUkuran.forEach(function (tombol) {
     tombolUkuran.forEach(function (t) { t.classList.remove("aktif"); });
     tombol.classList.add("aktif");
     ukuran = tombol.dataset.ukuran;
+    tampilkanHarga();
   });
 });
 
@@ -57,12 +60,12 @@ document.getElementById("kurang").addEventListener("click", function () {
   }
 });
 
-// Favorit (hati berubah merah)
+// Favorit
 document.getElementById("tombol-favorit").addEventListener("click", function () {
   this.classList.toggle("suka");
 });
 
-// 5. Pesan kecil yang muncul sebentar
+// Pesan kecil
 const toast = document.getElementById("toast");
 
 function tampilkanToast(teks) {
@@ -73,7 +76,7 @@ function tampilkanToast(teks) {
   }, 2000);
 }
 
-// 6. Masukkan ke keranjang (disimpan di browser, jadi tidak hilang saat pindah halaman)
+// Masukkan ke keranjang
 function tambahKeKeranjang() {
   let keranjang = [];
   try {
@@ -82,18 +85,17 @@ function tambahKeKeranjang() {
     keranjang = [];
   }
 
-  // Kalau barang yang sama persis sudah ada, tambah jumlahnya saja
   const sudahAda = keranjang.find(function (item) {
-    return item.id === idProduk && item.ukuran === ukuran && item.bahan === bahan;
+    return item.id === produk.id && item.ukuran === ukuran && item.bahan === bahan;
   });
 
   if (sudahAda) {
     sudahAda.jumlah = sudahAda.jumlah + jumlah;
   } else {
     keranjang.push({
-      id: idProduk,
+      id: produk.id,
       nama: produk.nama,
-      harga: produk.harga,
+      harga: hargaProduk(produk, ukuran),
       ukuran: ukuran,
       bahan: bahan,
       jumlah: jumlah
