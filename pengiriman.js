@@ -1,4 +1,4 @@
-
+muatProduk().then(function () {
 
 // Ongkos kirim: ANGKA CONTOH, nanti diganti hitungan asli (RajaOngkir, dll.)
 const ONGKIR = 15000;
@@ -139,4 +139,5 @@ document.getElementById("tombol-lanjut").addEventListener("click", function () {
   localStorage.setItem("pengiriman", JSON.stringify(dataPengiriman));
 
   window.location.href = "pembayaran.html";
+});
 });

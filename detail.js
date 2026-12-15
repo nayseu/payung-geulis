@@ -1,3 +1,5 @@
+muatProduk().then(function () {
+
 // 1. Cari produk dari alamat (contoh: detail.html?id=PG-A1-Biru)
 const parameter = new URLSearchParams(window.location.search);
 const produk = cariProduk(parameter.get("id")) || DAFTAR_PRODUK[0];
@@ -113,4 +115,5 @@ document.getElementById("tombol-keranjang").addEventListener("click", function (
 document.getElementById("tombol-pesan").addEventListener("click", function () {
   tambahKeKeranjang();
   window.location.href = "keranjang.html";
+});
 });

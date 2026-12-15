@@ -1,4 +1,4 @@
-
+muatProduk().then(function () {
 
 // 2. Ambil isi keranjang dari browser
 let keranjang = [];
@@ -180,3 +180,4 @@ document.getElementById("tombol-checkout").addEventListener("click", function ()
 
 // 11. Jalankan pertama kali
 gambar();
+});

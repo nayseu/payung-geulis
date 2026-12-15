@@ -1,5 +1,4 @@
-
-
+muatProduk().then(function () {
 
 // 2. Alat bantu kecil
 function bacaData(kunci, cadangan) {
@@ -120,4 +119,5 @@ riwayat.slice().reverse().forEach(function (p) {
   });
 
   daftar.appendChild(kartu);
+});
 });
